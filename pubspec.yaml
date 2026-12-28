@@ -1,11 +1,13 @@
 name: native_video_compression
 description: "Native hardware video compression (Media3 / AVFoundation) with trim, scale, metadata skip, progress and cancellation. Drop-in, off-main-thread."
 version: 0.0.1
-homepage:
+homepage: https://github.com/Mujjafar-07/native_video_compression
+repository: https://github.com/Mujjafar-07/native_video_compression
+issue_tracker: https://github.com/Mujjafar-07/native_video_compression/issues
 
 environment:
-  sdk: ^3.10.9
-  flutter: '>=3.3.0'
+  sdk: ^3.9.0
+  flutter: '>=3.35.0'
 
 dependencies:
   flutter:

@@ -96,10 +96,12 @@ final class VideoCompressor {
         let ext = inputURL.pathExtension.lowercased()
 
         guard FileManager.default.fileExists(atPath: path) else {
+            busy = false
             finish(completion, .failure(CompressError.failed("Input file does not exist")))
             return
         }
         if Self.unsupportedExt.contains(ext) {
+            busy = false
             finish(completion, .failure(CompressError.unsupportedFormat("Unsupported container: .\(ext)")))
             return
         }
@@ -113,6 +115,7 @@ final class VideoCompressor {
         }
 
         guard let probe = probeVideo(url: inputURL) else {
+            busy = false
             finish(completion, .failure(CompressError.probeFailed))
             return
         }

@@ -155,18 +155,21 @@ class VideoCompressor(private val appContext: Context) {
     ) {
         val ext = path.substringAfterLast('.', "").lowercase()
         if (ext in UNSUPPORTED_EXT) {
+            isBusy = false
             finish(onDone, Result.failure(UnsupportedFormat("Unsupported container: .$ext")))
             return
         }
 
         val inputBytes = File(path).length()
         if (inputBytes > maxInputBytes) {
+            isBusy = false
             finish(onDone, Result.failure(InputTooLarge("Input exceeds ${maxInputBytes / (1024 * 1024)} MB")))
             return
         }
 
         val probe = probe(path)
         if (probe == null) {
+            isBusy = false
             finish(onDone, Result.failure(IllegalStateException("PROBE_FAILED")))
             return
         }
@@ -184,6 +187,7 @@ class VideoCompressor(private val appContext: Context) {
             val copied = runCatching {
                 File(path).copyTo(File(targetPath), overwrite = true)
             }.isSuccess
+            isBusy = false
             if (copied) {
                 finish(
                     onDone,

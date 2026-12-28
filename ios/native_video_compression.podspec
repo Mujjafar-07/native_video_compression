@@ -5,14 +5,16 @@
 Pod::Spec.new do |s|
   s.name             = 'native_video_compression'
   s.version          = '0.0.1'
-  s.summary          = 'A new Flutter plugin project.'
+  s.summary          = 'Native hardware video compression (Media3 / AVFoundation).'
   s.description      = <<-DESC
-A new Flutter plugin project.
+Native hardware video compression with trim, scale, metadata-based skip,
+progress and cancellation. Drop-in, off-main-thread. iOS uses AVFoundation
+(AVAssetExportSession).
                        DESC
-  s.homepage         = 'http://example.com'
-  s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
-  s.source           = { :path => '.' }
+  s.homepage         = 'https://github.com/Mujjafar-07/native_video_compression'
+  s.license          = { :type => 'MIT', :file => '../LICENSE' }
+  s.author           = { 'Mujjafar Momin' => '133499076+Mujjafar-Momin@users.noreply.github.com' }
+  s.source           = { :git => 'https://github.com/Mujjafar-07/native_video_compression.git', :tag => s.version.to_s }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'
   s.platform = :ios, '13.0'

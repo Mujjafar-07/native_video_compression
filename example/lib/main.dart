@@ -96,7 +96,7 @@ class _MyAppState extends State<MyApp> {
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
+                children: [
                 if (_running) ...[
                   LinearProgressIndicator(value: _progress),
                   const SizedBox(height: 8),
